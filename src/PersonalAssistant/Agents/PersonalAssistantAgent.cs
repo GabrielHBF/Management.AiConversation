@@ -6,7 +6,7 @@ namespace PersonalAssistant.Agents
     {
         public void start()
         {
-            IChatClient chatClient = new OllamaChatClient();
+            IChatClient chatClient = new ;
         }
     }
 }
