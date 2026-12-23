@@ -2,7 +2,9 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using PersonalAssistant.Application.Interfaces;
 using PersonalAssistant.CrossCutting.Configurations;
+using PersonalAssistant.Infrastructure.AI.Providers;
 
 namespace PersonalAssistant.CrossCutting.DependencyInjection
 {
@@ -12,16 +14,34 @@ namespace PersonalAssistant.CrossCutting.DependencyInjection
         {
             services.Configure<AIOptionsModel>(configuration.GetSection("AIOptions"));
 
+            services.AddSingleton<IAIClientProvider, OllamaProvider>();
+            services.AddSingleton<IAIClientProvider, GeminiProvider>();
+            services.AddSingleton<IAIClientProvider, NvidiaProvider>();
+            services.AddSingleton<IAIClientProvider, OpenAIProvider>();
+            services.AddSingleton<IAIClientProvider, GrokProvider>();
+
             services.AddSingleton<IChatClient>(sp =>
             {
-                var options = sp.GetRequiredService<IOptions<AIOptionsModel>>()
-                .Value;
+                var options = sp
+                    .GetRequiredService<IOptions<AIOptionsModel>>()
+                    .Value;
 
-                return options.Provider switch
+                var provider = sp
+                    .GetServices<IAIClientProvider>()
+                    .FirstOrDefault(p =>
+                        p.Name.Equals(
+                            options.Provider,
+                            StringComparison.OrdinalIgnoreCase));
+
+                if (provider is null)
                 {
-                    "Ollama" => new Creat
+                    throw new NotSupportedException(
+                        $"AI Provider '{options.Provider}' não suportado.");
                 }
-            })
+
+                return provider.Create(options);
+            });
+
             return services;
         }
     }
