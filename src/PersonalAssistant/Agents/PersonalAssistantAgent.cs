@@ -1,12 +1,34 @@
-﻿using Microsoft.Extensions.AI;
+﻿using Microsoft.Agents.AI;
+using Microsoft.Extensions.AI;
 
 namespace PersonalAssistant.Agents
 {
-    public class PersonalAssistantAgent
+    public class PersonalAssistantAgent(IChatClient chatClient)
     {
-        public void start()
+        private readonly AIAgent _agent = chatClient.AsAIAgent(
+            name: "PersonalAssistant",
+            instructions: "Você é meu assistente pessoal."
+            );
+
+        public async Task StartAsync()
         {
-            IChatClient chatClient = new ;
+            Console.WriteLine("Assistente iniciado!");
+
+            while (true)
+            {
+                Console.Write("Você: ");
+                var message = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(message))
+                    continue;
+
+                if (message.Equals("sair", StringComparison.OrdinalIgnoreCase))
+                    break;
+
+                var response = await _agent.RunAsync(message);
+
+                Console.WriteLine($"Assistente: {response}");
+            }
         }
     }
 }

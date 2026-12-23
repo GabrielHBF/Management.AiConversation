@@ -1,10 +1,15 @@
-﻿using Microsoft.Extensions.Hosting;
+﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using PersonalAssistant.Agents;
 using PersonalAssistant.CrossCutting.DependencyInjection;
 
-var builder = Host.CreateApplicationBuilder();
+var builder = Host.CreateApplicationBuilder(args);
 
 builder.Services.AddAIOptions(builder.Configuration);
+builder.Services.AddSingleton<PersonalAssistantAgent>();
 
-var host = builder.Build();
+using var host = builder.Build();
 
-await host.RunAsync();
+var assistant = host.Services.GetRequiredService<PersonalAssistantAgent>();
+
+await assistant.StartAsync();
