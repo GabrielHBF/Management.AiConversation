@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="PersonalAssistant/PersonalAssistant.csproj" />
+  <Folder Name="/PersonalAssistantAsis/">
+    <Project Path="PersonalAssistant/PersonalAssistant.csproj" />
+  </Folder>
 </Solution>
