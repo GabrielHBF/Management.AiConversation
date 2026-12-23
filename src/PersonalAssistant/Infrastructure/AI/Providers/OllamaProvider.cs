@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.AI;
+using OllamaSharp;
 using PersonalAssistant.Application.Interfaces;
 using PersonalAssistant.Infrastructure.Configurations;
 
