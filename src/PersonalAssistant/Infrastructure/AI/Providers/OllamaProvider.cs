@@ -14,5 +14,4 @@ public class OllamaProvider : IAIClientProvider
             new Uri(options.Endpoint ?? string.Empty),
             options.Model);
     }
-
 }
