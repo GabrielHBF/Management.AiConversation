@@ -1,5 +1,5 @@
 ﻿using Microsoft.Extensions.AI;
-using PersonalAssistant.CrossCutting.Configurations;
+using PersonalAssistant.Infrastructure.Configurations;
 
 namespace PersonalAssistant.Application.Interfaces;
 

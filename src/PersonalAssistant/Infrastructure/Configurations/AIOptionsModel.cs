@@ -1,4 +1,4 @@
-﻿namespace PersonalAssistant.CrossCutting.Configurations;
+﻿namespace PersonalAssistant.Infrastructure.Configurations;
 
 public class AIOptionsModel
 {

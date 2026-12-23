@@ -3,8 +3,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using PersonalAssistant.Application.Interfaces;
-using PersonalAssistant.CrossCutting.Configurations;
 using PersonalAssistant.Infrastructure.AI.Providers;
+using PersonalAssistant.Infrastructure.Configurations;
 
 namespace PersonalAssistant.CrossCutting.DependencyInjection
 {

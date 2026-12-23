@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using PersonalAssistant.Agents;
+using PersonalAssistant.Application.Agents;
 using PersonalAssistant.CrossCutting.DependencyInjection;
 
 var builder = Host.CreateApplicationBuilder(args);

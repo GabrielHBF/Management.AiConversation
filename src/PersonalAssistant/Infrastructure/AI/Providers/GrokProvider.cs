@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.AI;
 using OpenAI.Chat;
 using PersonalAssistant.Application.Interfaces;
-using PersonalAssistant.CrossCutting.Configurations;
+using PersonalAssistant.Infrastructure.Configurations;
 using System.ClientModel;
 
 namespace PersonalAssistant.Infrastructure.AI.Providers;

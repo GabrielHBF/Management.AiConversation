@@ -1,7 +1,7 @@
 ﻿using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 
-namespace PersonalAssistant.Agents
+namespace PersonalAssistant.Application.Agents
 {
     public class PersonalAssistantAgent(IChatClient chatClient)
     {
