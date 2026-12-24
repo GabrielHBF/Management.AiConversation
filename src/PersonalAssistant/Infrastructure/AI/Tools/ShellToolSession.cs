@@ -6,9 +6,14 @@ namespace PersonalAssistant.Infrastructure.AI.Tools;
 public sealed class ShellToolSession : IAsyncDisposable
 {
     private readonly LocalShellExecutor _shellExecutor;
+    public string Workspace { get; }
 
     public ShellToolSession(string workingDirectory)
     {
+        Workspace = Path.GetFullPath(workingDirectory);
+
+        Directory.CreateDirectory(Workspace);
+
         _shellExecutor = new LocalShellExecutor(
             new LocalShellExecutorOptions
             {
