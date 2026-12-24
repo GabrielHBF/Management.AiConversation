@@ -2,6 +2,9 @@
 
 public static class AiConstants
 {
+    //Workspace
+    public const string WorkspaceFolderName = "AsisWorkspace";
+
     //Files
     public const string SystemPromptFileName = "SystemPrompt.md";
 

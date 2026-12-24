@@ -1,5 +1,6 @@
 ﻿using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
+using PersonalAssistant.Application.Constants;
 using PersonalAssistant.Infrastructure.AI.Tools;
 
 namespace PersonalAssistant.Application.Agents
@@ -12,13 +13,12 @@ namespace PersonalAssistant.Application.Agents
         public PersonalAssistantAgent(IChatClient chatClient)
         {
             var workspace = Path.Combine(
-                Environment.GetFolderPath(
-                    Environment.SpecialFolder.MyDocuments),
-                "AsisWorkspace");
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                AiConstants.WorkspaceFolderName);
 
             _shell = new ShellToolSession(workspace);
 
-            var promptPath = Path.Combine(AppContext.BaseDirectory,"Prompts","SystemPrompt.md");
+            var promptPath = Path.Combine(AppContext.BaseDirectory, "Prompts", AiConstants.SystemPromptFileName);
             var systemPrompt = File.ReadAllText(promptPath);
 
             _agent = chatClient.AsAIAgent(
