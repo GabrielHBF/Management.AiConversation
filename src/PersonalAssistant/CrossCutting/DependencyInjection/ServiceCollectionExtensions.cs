@@ -12,7 +12,7 @@ namespace PersonalAssistant.CrossCutting.DependencyInjection
     {
         public static IServiceCollection AddAIOptions(this IServiceCollection services, IConfiguration configuration)
         {
-            services.Configure<AIOptionsModel>(configuration.GetSection("AIOptions"));
+            services.Configure<AIOptionsModel>(configuration.GetSection("AIOptionsModel"));
 
             services.AddSingleton<IAIClientProvider, OllamaProvider>();
             services.AddSingleton<IAIClientProvider, GeminiProvider>();
