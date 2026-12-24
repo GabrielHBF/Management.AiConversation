@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.AI;
 using OpenAI.Chat;
+using PersonalAssistant.Application.Constants;
 using PersonalAssistant.Application.Interfaces;
 using PersonalAssistant.Infrastructure.Configurations;
 using System.ClientModel;
@@ -8,7 +9,7 @@ namespace PersonalAssistant.Infrastructure.AI.Providers;
 
 public class NvidiaProvider : IAIClientProvider
 {
-    public string Name => "Nvidia";
+    public string Name => AiConstants.NvidiaProviderName;
 
     public IChatClient Create(AIOptionsModel options)
     {

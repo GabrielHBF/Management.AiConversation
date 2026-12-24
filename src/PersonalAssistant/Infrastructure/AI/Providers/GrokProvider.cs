@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.AI;
 using OpenAI.Chat;
+using PersonalAssistant.Application.Constants;
 using PersonalAssistant.Application.Interfaces;
 using PersonalAssistant.Infrastructure.Configurations;
 using System.ClientModel;
@@ -8,7 +9,7 @@ namespace PersonalAssistant.Infrastructure.AI.Providers;
 
 public class GrokProvider : IAIClientProvider
 {
-    public string Name => "Grok";
+    public string Name => AiConstants.GrokProviderName;
 
     public IChatClient Create(AIOptionsModel options)
     {
