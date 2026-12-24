@@ -44,21 +44,65 @@ namespace PersonalAssistant.Application.Agents
 
             while (true)
             {
-                Console.Write("Você: ");
+                Console.Write("\nVocê: ");
                 var message = Console.ReadLine();
 
                 if (string.IsNullOrWhiteSpace(message))
                     continue;
 
-                if (message.Equals(
-                    "sair",
-                    StringComparison.OrdinalIgnoreCase))
+                if (message.Equals("sair", StringComparison.OrdinalIgnoreCase))
                     break;
 
-                var response = await _agent.RunAsync(
-                    message, session);
+                var response = await _agent.RunAsync(message, session);
 
-                Console.WriteLine($"Assistente: {response}");
+                while (true)
+                {
+                    var approvals = response.Messages
+                        .SelectMany(m => m.Contents)
+                        .OfType<ToolApprovalRequestContent>()
+                        .ToList();
+
+                    Console.WriteLine(
+                        $"[DEBUG] Aprovações pendentes: {approvals.Count}");
+
+                    if (approvals.Count == 0)
+                    {
+                        Console.WriteLine($"\nAssistente: {response}");
+                        break;
+                    }
+
+                    var approvalMessages = new List<ChatMessage>();
+
+                    foreach (var approval in approvals)
+                    {
+                        var toolCall = (FunctionCallContent)approval.ToolCall;
+
+                        Console.WriteLine("\nSolicitação de ferramenta:");
+                        Console.WriteLine($"Nome: {toolCall.Name}");
+                        Console.WriteLine($"Argumentos: {toolCall.Arguments}");
+
+                        Console.Write("\nAutorizar execução? (sim/não): ");
+
+                        var answer = Console.ReadLine()?.Trim();
+
+                        bool approved =
+                            answer?.Equals("sim", StringComparison.OrdinalIgnoreCase) == true ||
+                            answer?.Equals("s", StringComparison.OrdinalIgnoreCase) == true ||
+                            answer == "1";
+
+                        approvalMessages.Add(
+                            new ChatMessage(
+                                ChatRole.User,
+                                [approval.CreateResponse(approved)]
+                            )
+                        );
+                    }
+
+                    response = await _agent.RunAsync(
+                        approvalMessages,
+                        session
+                    );
+                }
             }
         }
 
